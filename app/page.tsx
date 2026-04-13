@@ -1,5 +1,7 @@
 import React from 'react';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { Show, SignIn, SignUp, UserButton } from '@clerk/nextjs';
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog';
 import { 
   FolderClosed, 
   Search, 
@@ -37,7 +39,38 @@ export default function WorkspacePage() {
         <div className="text-xs text-muted-foreground font-medium hidden md:block">
           easycode - Workspace Layout Preview
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 pr-2">
+          <Show when="signed-out">
+            <Dialog>
+              <DialogTrigger asChild>
+                <button className="text-[11px] font-bold px-3 py-1.5 rounded-sm hover:bg-accent hover:text-accent-foreground border border-border transition-colors cursor-pointer shadow-sm">
+                  Sign In
+                </button>
+              </DialogTrigger>
+              <DialogContent className="max-w-[400px] border-none bg-transparent shadow-none p-0 flex justify-center">
+                <DialogTitle className="sr-only">Sign In</DialogTitle>
+                <SignIn routing="hash" />
+              </DialogContent>
+            </Dialog>
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <button className="text-[11px] font-bold px-3 py-1.5 rounded-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-colors cursor-pointer shadow-sm">
+                  Sign Up
+                </button>
+              </DialogTrigger>
+              <DialogContent className="max-w-[400px] border-none bg-transparent shadow-none p-0 flex justify-center">
+                <DialogTitle className="sr-only">Sign Up</DialogTitle>
+                <SignUp routing="hash" />
+              </DialogContent>
+            </Dialog>
+          </Show>
+          <Show when="signed-in">
+            <div className="flex items-center justify-center">
+              <UserButton appearance={{ elements: { userButtonAvatarBox: "w-6 h-6 rounded-sm" } }} />
+            </div>
+          </Show>
+          <div className="h-4 w-[1px] bg-border mx-1"></div>
           <ThemeToggle />
         </div>
       </header>
